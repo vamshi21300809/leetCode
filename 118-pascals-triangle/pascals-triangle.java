@@ -1,12 +1,12 @@
 class Solution {
 
-    public int ncr(int r,int c){
-        long ans = 1;
-        if(c > r - c){
-            c = r - c;
+    public int ncr(int row,int col){
+        int ans = 1;
+        if(col > row - col){
+            col = row - col; 
         }
-        for(int i=0;i<c;i++){
-            ans = ans * (r - i);
+        for(int i=0;i<col;i++){
+            ans = ans * (row - i);
             ans /= (i+1);
         }
         return (int)ans;
