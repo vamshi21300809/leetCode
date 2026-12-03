@@ -3,10 +3,9 @@ class Solution {
         int romanNumber = 0;
         int length = s.length();
 
-        for(int i=0;i<length-1;i++){
+        for(int i=0;i<length;i++){
             int rm1 = getValue(s.charAt(i));
-            int rm2 = getValue(s.charAt(i+1));
-            if(i < length - 1 && rm1 < rm2){
+            if(i < length - 1 && rm1 < getValue(s.charAt(i+1))){
                 romanNumber -= rm1;
             }
             else{
@@ -45,7 +44,7 @@ class Solution {
         //         romanNumber += m;
         //     }           
         // }
-        return romanNumber + getValue(s.charAt(length - 1));
+        return romanNumber;
     }
 
     public int getValue(char ch){
