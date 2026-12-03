@@ -6,11 +6,11 @@ class Solution {
         for(int i=0;i<length-1;i++){
             int rm1 = getValue(s.charAt(i));
             int rm2 = getValue(s.charAt(i+1));
-            if(rm1 < rm2){
-                romanNumber -= getValue(s.charAt(i));
+            if(i < length - 1 && rm1 < rm2){
+                romanNumber -= rm1;
             }
             else{
-                romanNumber += getValue(s.charAt(i));
+                romanNumber += rm1;
             }
         }
 
