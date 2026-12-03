@@ -1,9 +1,12 @@
 class Solution {
     public int romanToInt(String s) {
         int romanNumber = 0;
+        int length = s.length();
 
-        for(int i=0;i<s.length()-1;i++){
-            if(getValue(s.charAt(i)) < getValue(s.charAt(i+1))){
+        for(int i=0;i<length-1;i++){
+            int rm1 = getValue(s.charAt(i));
+            int rm2 = getValue(s.charAt(i+1));
+            if(rm1 < rm2){
                 romanNumber -= getValue(s.charAt(i));
             }
             else{
@@ -42,7 +45,7 @@ class Solution {
         //         romanNumber += m;
         //     }           
         // }
-        return romanNumber + getValue(s.charAt(s.length() - 1));
+        return romanNumber + getValue(s.charAt(length - 1));
     }
 
     public int getValue(char ch){
