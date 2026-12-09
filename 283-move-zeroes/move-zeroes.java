@@ -1,17 +1,14 @@
 class Solution {
     public void moveZeroes(int[] nums) {
         int n = nums.length;
-        int j =0,count = 0;
-        for(int i=0;i<n;i++){
-            if(nums[i] == 0){
-                count++;
-            }
-            else{
-                nums[j++] = nums[i];
+        int j = 0;
+        for(int i : nums){
+            if(i != 0){
+                nums[j++] = i;
             }
         }
-        for(int i=0;i<count;i++){
-            nums[j++] = 0;
+        for(int i=j;i<n;i++){
+            nums[i] = 0;
         }
     }
 }
