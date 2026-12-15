@@ -8,7 +8,14 @@ class Solution {
         int ans = high;
         while(low <= high){
             int mid = low + (high - low) / 2;
-            if(speed(piles,mid) <= h){
+            long hours = 0;
+            for(int i : piles){
+                hours += (long)i / mid;
+                if(i % mid != 0){
+                    hours++;
+                }
+            }
+            if(hours <= h){
                 ans = mid;
                 high = mid - 1;
             }
@@ -17,16 +24,5 @@ class Solution {
             }
         }
         return ans;
-    }
-
-    public long speed(int piles[],int mid){
-        long speedSum = 0;
-        for(int i : piles){
-            speedSum += (long)i / mid;
-            if(i % mid != 0){
-                speedSum++;
-            }
-        }
-        return speedSum;
     }
 }
