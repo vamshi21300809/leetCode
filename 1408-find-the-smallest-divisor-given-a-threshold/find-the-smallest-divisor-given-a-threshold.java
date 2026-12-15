@@ -1,11 +1,7 @@
 class Solution {
     public int smallestDivisor(int[] nums, int threshold) {
-        int max = nums[0];
-        for(int i:nums){
-            max = Math.max(i,max);
-        }
         int low = 1;
-        int high = max;
+        int high = Integer.MAX_VALUE;
         while(low <= high){
             int mid = low + (high - low) /2;
             if(sumOfDivisor(nums,mid) <= threshold){
