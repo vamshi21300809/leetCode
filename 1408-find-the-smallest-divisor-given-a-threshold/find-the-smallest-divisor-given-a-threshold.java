@@ -8,7 +8,7 @@ class Solution {
         int high = max;
         while(low <= high){
             int mid = low + (high - low) /2;
-            if(sumOfDivisor(nums,mid,threshold) <= threshold){
+            if(sumOfDivisor(nums,mid) <= threshold){
                 high = mid - 1;
             }
             else{
@@ -18,13 +18,10 @@ class Solution {
         return low;
     }
 
-    public int sumOfDivisor(int nums[],int mid,int threshold){
+    public int sumOfDivisor(int nums[],int mid){
         long sum = 0;
         for(int i=0;i<nums.length;i++){
             sum += (nums[i] + mid - 1) / mid;
-            if(sum > threshold){
-                return (int)sum;
-            }
         }
         return (int)sum;
     }
