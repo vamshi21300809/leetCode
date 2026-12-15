@@ -8,7 +8,7 @@ class Solution {
         int ans = high;
         while(low <= high){
             int mid = low + (high - low) / 2;
-            if(speed(piles,mid,h)){
+            if(speed(piles,mid) <= h){
                 ans = mid;
                 high = mid - 1;
             }
@@ -19,11 +19,14 @@ class Solution {
         return ans;
     }
 
-    public boolean speed(int piles[],int mid,int h){
+    public long speed(int piles[],int mid){
         long speedSum = 0;
         for(int i : piles){
-            speedSum += (long)Math.ceil((double)i / mid);
+            speedSum += (long)i / mid;
+            if(i % mid != 0){
+                speedSum++;
+            }
         }
-        return speedSum <= h;
+        return speedSum;
     }
 }
