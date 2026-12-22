@@ -20,9 +20,7 @@ class Solution {
                 if((len1 + len2) % 2 == 0){
                     return( Math.max(minLeft1,minLeft2) + Math.min(maxRight1,maxRight2)) / 2.0;
                 }
-                else{
-                    return (double)Math.max(minLeft1,minLeft2);
-                }
+                return (double)Math.max(minLeft1,minLeft2);
             }
             else if(minLeft1 > maxRight2){
                 right = mid1 - 1;
