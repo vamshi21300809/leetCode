@@ -1,8 +1,5 @@
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
-        if (matrix == null || matrix.length == 0 || matrix[0].length == 0){
-            return false;
-        }
         int low = 0;
         int high = matrix[0].length-1;
         while(low < matrix.length && high >= 0){
