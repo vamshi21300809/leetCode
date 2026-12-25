@@ -5,7 +5,7 @@ class Solution {
             char ch = s.charAt(i);
             if(!stack.isEmpty()){
                 char last = stack.peek();
-                if(isPair(last,ch)){
+                if((last == '(' && ch == ')') || (last == '{' && ch == '}') || (last == '[' && ch == ']')){
                     stack.pop();
                     continue;
                 }
@@ -13,9 +13,5 @@ class Solution {
             stack.push(ch);
         }
         return stack.isEmpty();
-    }
-
-    private boolean isPair(char last,char ch){
-        return (last == '(' && ch == ')') || (last == '{' && ch == '}') || (last == '[' && ch == ']');
     }
 }
