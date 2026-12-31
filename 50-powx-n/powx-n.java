@@ -1,7 +1,8 @@
 class Solution {
 
     public double myPow(double x, int n) {
-        return power(x, (long)n);
+        // return power(x, (long)n);
+        return Math.pow(x,n);
     }
 
     private double power(double x, long n) {
